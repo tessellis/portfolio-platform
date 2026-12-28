@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import styles from './Footer.module.css';
 
 const socialLinks = [
@@ -17,14 +16,14 @@ export function Footer() {
         <ul className={styles.links}>
           {socialLinks.map(({ label, href }) => (
             <li key={href}>
-              <Link
+              <a
                 href={href}
                 className={styles.link}
-                target={href.startsWith('http') ? '_blank' : undefined}
-                rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 {label}
-              </Link>
+              </a>
             </li>
           ))}
         </ul>
