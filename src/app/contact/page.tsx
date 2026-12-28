@@ -1,11 +1,11 @@
 import { ContactForm } from '@/components/sections/ContactForm';
 import styles from './page.module.css';
 
-const links = [
-  { label: 'Email', value: 'my@email.com', href: 'mailto:my@email.com' },
-  { label: 'GitHub', value: 'github.com/myusername', href: 'https://github.com/myusername' },
-  { label: 'LinkedIn', value: 'linkedin.com/in/myusername', href: 'https://linkedin.com/in/myusername' },
-];
+ const links = [
+  { label: 'Email', value: 'tessellistess@gmail.com', href: 'mailto:tessellistess@gmail.com' },
+  { label: 'GitHub', value: 'github.com/tessellis', href: 'https://github.com/tessellis' },
+  { label: 'LinkedIn', value: 'linkedin.com/in/ellistess', href: 'https://www.linkedin.com/in/ellistess/' },
+ ];
 
 export default function Contact() {
   return (

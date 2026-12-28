@@ -2,8 +2,8 @@ import Link from 'next/link';
 import styles from './Footer.module.css';
 
 const socialLinks = [
-  { label: 'GitHub', href: 'https://github.com/myusername' },
-  { label: 'LinkedIn', href: 'https://linkedin.com/in/myusername' },
+  { label: 'GitHub', href: 'https://github.com/tessellis' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ellistess/' },
   { label: 'Resume', href: '/resume.pdf' },
 ];
 
