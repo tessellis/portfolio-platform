@@ -17,6 +17,23 @@ export interface SparkleConfig {
   color: number;
 }
 
+/** An area of the page, in px, that sparkles shouldn't start on top of. */
+export interface Box {
+  top: number;
+  bottom: number;
+  left: number;
+  right: number;
+}
+
+function startsOn(s: SparkleConfig, box: Box) {
+  return (
+    s.left < box.right &&
+    s.left + s.size > box.left &&
+    s.top < box.bottom &&
+    s.top + s.size > box.top
+  );
+}
+
 /**
  * Sparkles drift at different speeds as you scroll, so two that start apart can
  * still meet. They only stay clear if they're far apart sideways, or if one stays
@@ -37,6 +54,7 @@ export function generateSparkles(
   width: number,
   height: number,
   areaPerSparkle: number,
+  avoid: Box[] = [],
 ): SparkleConfig[] {
   const target = Math.round((width * height) / areaPerSparkle);
   const count = Math.min(MAX_COUNT, Math.max(MIN_COUNT, target));
@@ -54,7 +72,10 @@ export function generateSparkles(
         color: i % 6,
       };
 
-      if (sparkles.every((other) => staysClear(candidate, other, height))) {
+      if (
+        sparkles.every((other) => staysClear(candidate, other, height)) &&
+        !avoid.some((box) => startsOn(candidate, box))
+      ) {
         sparkles.push(candidate);
         break;
       }

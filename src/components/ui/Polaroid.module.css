@@ -9,6 +9,11 @@
   box-sizing: border-box;
 }
 
+/* keeps the white border in dark mode */
+:global([data-theme='dark']) .frame {
+  background-color: var(--color-text-primary);
+}
+
 .tape {
   position: absolute;
   top: -14px;

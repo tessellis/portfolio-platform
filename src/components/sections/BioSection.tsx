@@ -1,22 +1,32 @@
-import Image from 'next/image';
+import { ImageSticker } from '@/components/ui/ImageSticker';
+import { Polaroid } from '@/components/ui/Polaroid';
 import styles from './BioSection.module.css';
 
 export function BioSection() {
   return (
-    <section className={`${styles.bio} section`}>
+    <section className={styles.bio}>
       <div className={`container ${styles.grid}`}>
-        <div className={styles.visual}>
-          <Image
+        <h1 className={styles.title}>About me</h1>
+
+        <div className={styles.photo}>
+          <Polaroid
             src="/about.jpg"
-            alt="Tess Ellis"
-            fill
-            sizes="(min-width: 640px) 320px, 100vw"
-            draggable={false}
-            className={styles.visualImg}
+            alt="Tess Ellis at graduation, waving and holding pink flowers"
+            rotation={2}
+            tapeColor="var(--flash-2)"
+            aspectRatio="4 / 5"
+            sizes="(min-width: 900px) 400px, 340px"
+            preload
           />
+          <div className={`${styles.sticker} ${styles.stickerTop}`}>
+            <ImageSticker src="/images/stickers/star-cream-blue.png" width={438} height={500} />
+          </div>
+          <div className={`${styles.sticker} ${styles.stickerBottom}`}>
+            <ImageSticker src="/images/stickers/star-orange-black.png" width={455} height={500} />
+          </div>
         </div>
+
         <div className={styles.text}>
-          <h1>About me</h1>
           <p>
             I got into software through marketing. I was a content writer at a
             digital marketing company in Northern Ireland, and I noticed that
@@ -38,14 +48,6 @@ export function BioSection() {
             Next, I&apos;m looking for full-stack work with a lot of design in
             it, where I can move between different kinds of problems and build
             things that matter to the people using them.
-          </p>
-          <p>
-            I was born in New Mexico and grew up in Mexico, where I&apos;ve
-            visited every state. I&apos;ve also lived in Japan and Northern
-            Ireland. I went to school in both Spanish and English, and I speak
-            casual Japanese. I&apos;ve been working since I was 15: waitress,
-            content writer, social media manager, Spanish tutor, and most
-            recently lead engineer at OPEnS Lab.
           </p>
         </div>
       </div>

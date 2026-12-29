@@ -2,7 +2,7 @@ import styles from './ResumeCTA.module.css';
 
 export function ResumeCTA() {
   return (
-    <section className={`${styles.cta} section`}>
+    <section className={styles.cta}>
       <div className={`container ${styles.inner}`}>
         <div>
           <h2>Want the full picture?</h2>

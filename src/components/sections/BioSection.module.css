@@ -1,36 +1,70 @@
+.bio {
+  padding-block: var(--space-12) var(--space-16);
+}
+
 .grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-8);
 }
 
-.visual {
-  position: relative;   /* required for next/image fill */
-  overflow: hidden;     /* clips the photo to the rounded corners */
-  aspect-ratio: 1 / 1;
-  background-color: var(--color-bg-tertiary);
-  border-radius: var(--radius-lg);
-  max-width: 320px;
+.title {
+  font-size: var(--text-5xl);
 }
 
-.visualImg {
-  object-fit: cover;
+.photo {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  margin: var(--space-4) auto;
 }
 
-.text h1 {
-  font-size: var(--text-4xl);
-  margin-bottom: var(--space-6);
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
 }
 
-.text p {
-  color: var(--color-text-secondary);
-  margin-bottom: var(--space-4);
-  max-width: 65ch;
+.sticker {
+  position: absolute;
+  z-index: 3;
 }
 
-@media (min-width: 640px) {
+.stickerTop {
+  top: -5%;
+  right: -4%;
+  width: 17%;
+  transform: rotate(10deg);
+}
+
+.stickerBottom {
+  bottom: -4%;
+  left: -6%;
+  width: 21%;
+  transform: rotate(-8deg);
+}
+
+/* Text on the left, photo on the right, about the same height */
+@media (min-width: 900px) {
+  .bio {
+    padding-block: var(--space-16);
+  }
+
   .grid {
-    grid-template-columns: 320px 1fr;
-    align-items: start;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 400px);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--space-16);
+    row-gap: var(--space-6);
+  }
+
+  .photo {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    max-width: none;
+    margin: 0;
+  }
+
+  .text {
+    grid-column: 1;
   }
 }

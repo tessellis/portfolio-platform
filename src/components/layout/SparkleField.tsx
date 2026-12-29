@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import styles from './SparkleField.module.css';
-import { generateSparkles, type SparkleConfig } from '@/lib/generateSparkles';
+import { generateSparkles, type Box, type SparkleConfig } from '@/lib/generateSparkles';
 import { shouldSkipIntro } from '@/lib/intro';
 
 const INTRO_DELAY = 3; // seconds: on the homepage, wait for the intro to finish
@@ -18,14 +18,24 @@ interface Field {
   sparkles: SparkleConfig[];
 }
 
+/** Headings and paragraphs you can see before scrolling. */
+function textOnFirstScreen(): Box[] {
+  return Array.from(document.querySelectorAll('main h1, main p'))
+    .map((el) => {
+      const { top, bottom, left, right } = el.getBoundingClientRect();
+      return { top: top + window.scrollY, bottom: bottom + window.scrollY, left, right };
+    })
+    .filter((box) => box.top < window.innerHeight);
+}
+
 export function SparkleField() {
   const pathname = usePathname();
   const refs = useRef<(HTMLSpanElement | null)[]>([]);
   const [field, setField] = useState<Field | null>(null);
   const sparkles = field?.sparkles;
 
-  // Place sparkles to fit each page. Small height changes (like opening a job on
-  // About) only resize the field, so the sparkles don't jump around.
+  // Place sparkles to fit each page. Small height changes (like an image
+  // loading) only resize the field, so the sparkles don't jump around.
   useEffect(() => {
     const area = pathname === '/' ? HOME_AREA : READING_AREA;
     const introDelay = pathname === '/' && !shouldSkipIntro() ? INTRO_DELAY : 0;
@@ -45,7 +55,8 @@ export function SparkleField() {
         setField((current) => current && { ...current, height });
       } else {
         placed = { width, height };
-        setField({ height, introDelay, sparkles: generateSparkles(width, height, area) });
+        const avoid = pathname === '/' ? [] : textOnFirstScreen();
+        setField({ height, introDelay, sparkles: generateSparkles(width, height, area, avoid) });
       }
     }
 

@@ -9,6 +9,9 @@ export function Polaroid({
   tapeColor,
   className,
   placeholderLabel,
+  aspectRatio,
+  sizes = '340px',
+  preload = false,
 }: {
   src?: string;
   alt: string;
@@ -16,6 +19,11 @@ export function Polaroid({
   tapeColor?: string;
   className?: string;
   placeholderLabel?: string;
+  /** Photo shape, e.g. '4 / 5'. Square if omitted. */
+  aspectRatio?: string;
+  sizes?: string;
+  /** Set for photos visible as soon as the page opens. */
+  preload?: boolean;
 }) {
   return (
     <div
@@ -23,13 +31,14 @@ export function Polaroid({
       style={{ transform: `rotate(${rotation}deg)` }}
     >
       {tapeColor && <WashiTape color={tapeColor} className={styles.tape} />}
-      <div className={styles.photo}>
+      <div className={styles.photo} style={aspectRatio ? { aspectRatio } : undefined}>
         {src ? (
           <Image
             src={src}
             alt={alt}
             fill
-            sizes="340px"
+            sizes={sizes}
+            preload={preload}
             className={styles.img}
           />
         ) : (
