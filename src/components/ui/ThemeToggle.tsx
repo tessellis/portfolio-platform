@@ -13,7 +13,7 @@ function useIsMounted() {
 }
 
 export function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const mounted = useIsMounted();
 
   if (!mounted) return <div className={styles.placeholder} />;
@@ -21,10 +21,10 @@ export function ThemeToggle() {
   return (
     <button
       className={styles.toggle}
-      onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+      onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
       aria-label="Toggle theme"
     >
-      {theme === 'dark' ? '☀︎' : '☾'}
+      {resolvedTheme === 'dark' ? '☀︎' : '☾'}
     </button>
   );
 }

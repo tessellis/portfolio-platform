@@ -3,10 +3,9 @@
 import { useLayoutEffect, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import styles from './Hero.module.css';
-import { useThemeRevealKey } from '@/lib/useThemeRevealKey';
 
 const name = 'TESS ELLIS';
-const eyebrowText = 'Lead software engineer';
+const eyebrowText = 'Full-stack & UX engineer';
 const MAX_INTRO_SCALE = 2.1;
 const VIEWPORT_FIT_RATIO = 0.9;
 const SHRINK_DELAY = 1400;
@@ -15,7 +14,6 @@ const SCROLL_LOCK_DURATION = 3300;
 const COLORIZE_DELAY = 3000;
 
 export function HeroRevealContent() {
-  const themeKey = useThemeRevealKey();
   const titleRef = useRef<HTMLDivElement>(null);
   const [morphStyle, setMorphStyle] = useState<React.CSSProperties>({ opacity: 0 });
 
@@ -25,7 +23,7 @@ export function HeroRevealContent() {
       window.history.scrollRestoration = 'manual';
     }
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-  }, [themeKey]);
+  }, []);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -44,7 +42,7 @@ export function HeroRevealContent() {
       document.documentElement.style.overflow = '';
       document.body.style.overflow = '';
     };
-  }, [themeKey]);
+  }, []);
 
   useLayoutEffect(() => {
     const titleEl = titleRef.current;
@@ -92,10 +90,10 @@ export function HeroRevealContent() {
     }, SHRINK_DELAY);
 
     return () => clearTimeout(shrinkTimer);
-  }, [themeKey]);
+  }, []);
 
   return (
-    <div key={themeKey} className={`container ${styles.contentRow}`}>
+    <div className={`container ${styles.contentRow}`}>
       <div className={styles.content}>
         <div ref={titleRef} className={styles.titleBlock} style={morphStyle}>
           <p className={styles.eyebrow}>
@@ -139,7 +137,7 @@ export function HeroRevealContent() {
         </div>
 
         <p className={styles.subhead}>
-          I lead and build considered software — end to end and across teams, from design systems to backend architecture, with care at every layer.
+          I build web apps from the design to the database, and I like making complicated things easy to use.
         </p>
 
         <div className={styles.actions}>

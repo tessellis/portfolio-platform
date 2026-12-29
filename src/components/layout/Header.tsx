@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
-import { useThemeRevealKey } from '@/lib/useThemeRevealKey';
 import styles from './Header.module.css';
 
 const navLinks = [
@@ -17,7 +16,6 @@ export function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [hasHero, setHasHero] = useState(false);
-  const themeKey = useThemeRevealKey();
 
   const [prevPathname, setPrevPathname] = useState(pathname);
   if (prevPathname !== pathname) {
@@ -41,7 +39,6 @@ export function Header() {
 
   return (
     <header
-      key={themeKey}
       className={`${styles.header} ${hasHero ? styles.delayedReveal : ''}`}
     >
       <nav className={styles.nav}>

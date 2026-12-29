@@ -38,13 +38,13 @@ export function AboutSnapshot() {
               <div className={styles.text}>
                 <h2>About me</h2>
                 <p>
-                  I&apos;m a full-stack developer and UX engineer who cares
-                  about the details most people skip — the token system behind
-                  a color palette, the timing curve on a hover state.
+                  I&apos;m a full-stack engineer who got into software through
+                  content writing. I like staying organized, checking the
+                  details, and working on systems with a lot going on at once.
                 </p>
                 <p>
-                  I like building things that feel considered from end to end:
-                  clean architecture underneath, thoughtful interaction on top.
+                  What I care about most is making technical tools easier to
+                  use, especially for people who usually get left out of them.
                 </p>
                 <Link href="/about" className={styles.link}>
                   Read more →

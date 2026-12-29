@@ -2,13 +2,11 @@
 
 import { useEffect, useRef, useMemo, useState } from 'react';
 import styles from './SparkleField.module.css';
-import { useThemeRevealKey } from '@/lib/useThemeRevealKey';
 import { generateSparkles } from '@/lib/generateSparkles';
 
 const SPARKLE_COUNT = 70;
 
 export function SparkleField() {
-  const themeKey = useThemeRevealKey();
   const refs = useRef<(HTMLSpanElement | null)[]>([]);
   const sparkles = useMemo(() => generateSparkles(SPARKLE_COUNT), []);
   const [fieldHeight, setFieldHeight] = useState<number | null>(null);
@@ -30,7 +28,7 @@ export function SparkleField() {
       resizeObserver.disconnect();
       window.removeEventListener('resize', measure);
     };
-  }, [themeKey]);
+  }, []);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -57,13 +55,12 @@ export function SparkleField() {
     window.addEventListener('scroll', onScroll, { passive: true });
     update();
     return () => window.removeEventListener('scroll', onScroll);
-  }, [themeKey, sparkles]);
+  }, [sparkles]);
 
   if (fieldHeight === null) return null;
 
   return (
     <div
-      key={themeKey}
       className={styles.field}
       style={{ height: fieldHeight }}
       aria-hidden="true"
