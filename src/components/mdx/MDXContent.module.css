@@ -1,5 +1,6 @@
 .prose {
   max-width: 1000px !important;
+  display: flow-root;
 }
 
 .prose h2 {

@@ -1,5 +1,5 @@
 .figure {
-  margin: var(--space-8) 0;
+  margin: var(--space-8) auto;
   width: 100%;
   max-width: 300px;
 }
@@ -19,4 +19,12 @@
   font-size: var(--text-sm);
   color: var(--color-text-muted);
   text-align: center;
+}
+
+@media (min-width: 768px) {
+  .figure {
+    float: right;
+    width: 280px;
+    margin: var(--space-2) 0 var(--space-8) var(--space-12);
+  }
 }
