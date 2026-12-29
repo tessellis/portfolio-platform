@@ -24,13 +24,12 @@ const bungee = Bungee({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  verification: { google: '<meta name="google-site-verification" content="GM8qz3hDM-6Cg151r1BceLrCmK0bCYu4FE0So98VO-g" />' },
+  verification: { google: 'GM8qz3hDM-6Cg151r1BceLrCmK0bCYu4FE0So98VO-g' },
   title: {
     default: `${siteName} | Full-Stack & UX Engineer`,
     template: `%s | ${siteName}`,
   },
 };
-
 
 export default function RootLayout({
   children,

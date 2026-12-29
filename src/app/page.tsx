@@ -6,7 +6,7 @@ import { ContactCTA } from '@/components/sections/ContactCTA';
 import { ExperienceSkillsPanel } from '@/components/sections/ExperienceSkillsPanel';
 import { pageMetadata, siteName, siteUrl } from '@/lib/seo';
 
-const title = "Ellis' Portfolio | Full-Stack & UX Engineer";
+const title = 'Tess Ellis | Full-Stack & UX Engineer';
 
 export const metadata: Metadata = {
   ...pageMetadata({
