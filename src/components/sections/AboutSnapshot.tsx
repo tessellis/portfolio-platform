@@ -3,7 +3,7 @@ import styles from './AboutSnapshot.module.css';
 import Image from 'next/image';
 
 const facts = [
-  { label: 'Based in', value: 'Portland, OR' },
+  { label: 'Based in', value: 'Corvallis, OR' },
   { label: 'Focus', value: 'Full-stack + UX' },
   { label: 'Currently', value: 'Open to full-time roles' },
 ];

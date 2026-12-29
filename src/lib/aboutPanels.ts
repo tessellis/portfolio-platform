@@ -50,7 +50,7 @@ export const aboutPanels: AboutPanelData[] = [
   {
     heading: 'Code & Craft',
     paragraph:
-      "I graduated from Oregon State with a degree in Computer Science and an unreasonable amount of enthusiasm for well-made interfaces. These days I lead engineering at OPEnS Lab, but am actively seeking new opportunities.",
+      "I graduated from Oregon State with a degree in Computer Science and an unreasonable amount of enthusiasm for well-made interfaces. I led engineering at OPEnS Lab until December 2026, and now I'm looking for what's next.",
     photoLeft: {
       src: '/images/about/id-card.jpg',
       alt: 'Tess holding her Oregon State University College of Engineering ID card',

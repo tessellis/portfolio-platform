@@ -13,7 +13,7 @@ const experience = [
     role: 'Lead Software Engineer',
     org: 'OPEnS Lab',
     dates: '2025 — 2026',
-    summary: 'Lead software engineering and technical operations for OPEnS Lab (Openly Published Environmental Sensing Lab) at Oregon State University.',
+    summary: 'Led software engineering and technical operations for OPEnS Lab (Openly Published Environmental Sensing Lab) at Oregon State University.',
   },
   {
     role: 'Independent Spanish Tutor',
