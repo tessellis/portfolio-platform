@@ -1,22 +1,47 @@
 ---
 title: "El Tesoro Perdido"
-heroImage: "/images/work/project-three/treasure-hunt.jpg"
-description: "A native Android treasure hunt game built in Kotlin, using GPS to guide players to real-world locations and unlock clues along the way."
-tags: ["Kotlin", "Android", "GPS", "Location Services", "Mobile Development"]
-categories: ["Full Stack", "UX"]
-role: "Developer"
+heroImage: "/images/work/project-three/treasure-hunt-screens.jpg"
+description: "An Android treasure hunt that sends players to four real places in Mexico City, using GPS to check when they've found each one."
+tags: ["Kotlin", "Android", "Jetpack Compose", "GPS", "Location Services"]
+categories: ["Mobile", "UX"]
+role: "Solo developer"
 year: "2026"
 featured: true
 ---
 
-## The problem
+## The idea
 
-Placeholder paragraph describing the problem.
+El Tesoro Perdido ("The Lost Treasure") is a mobile game I built for my Mobile Software Development class at Oregon State. The assignment was a treasure hunt with at least two clues. I made four and set them in Mexico City, at places I've been to myself: the Frida Kahlo Museum, the National Museum of Anthropology, the Zócalo, and the Biblioteca Vasconcelos.
 
-## My approach
+I wanted it to feel like something you could really play, so I picked spots people already visit in the city. The clues are about details you'd notice there. The one for the library, where the bookshelves hang from the ceiling, is just: "Are those books floating?"
 
-Placeholder paragraph on approach.
+## How it works
 
-## Outcome
+You get a clue, a timer starts, and you go find the place. If you're stuck, you can open a hint. When you think you're there, you press "Found It!" and the app checks your location.
 
-Placeholder paragraph on outcome.
+- **Wrong place:** a popup tells you, and the timer keeps going.
+- **Right place:** the timer pauses so you can read about where you are, then you continue to the next clue.
+- **Last clue:** you see your final time and a bit about the last stop.
+
+<DemoVideo
+  src="/images/work/project-three/treasure-hunt-demo.mp4"
+  poster="/images/work/project-three/treasure-hunt-poster.jpg"
+  label="Demo of El Tesoro Perdido: solving two clues, with one wrong guess"
+  caption="Two clues, one hint each, and a wrong guess (27 seconds, no sound)"
+/>
+
+## Under the hood
+
+The app is written in Kotlin with Jetpack Compose. A single ViewModel keeps track of the current clue and the timer, and each screen reads from it, so the time carries over correctly from one screen to the next.
+
+To check a guess, the app compares your GPS position with the clue's using the Haversine formula, which measures the distance between two points on the globe. Phone GPS is rarely exact, especially near tall buildings, so you only need to be within 80 meters.
+
+All of the clues, hints, coordinates, and distances live in one JSON file. Adding a stop, or moving the whole hunt to another city, means editing that file and not the app.
+
+This was my first time working with location permissions. The app asks for access on its own screen first and explains why: your location is only used while the app is open, and it's never stored or shared. I tested the full hunt in the Android emulator with simulated GPS locations, including a wrong one.
+
+## Where I'd take it next
+
+The class had fairly strict design requirements, so the look is simple. I think this kind of app could be a lot more fun. I'd love to add digital cards or tokens you collect at important places as you travel or explore your own city.
+
+I'd also like to open it up to communities, so people could build hunts around local businesses, events, and causes they want to support.
