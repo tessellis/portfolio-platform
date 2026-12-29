@@ -13,12 +13,8 @@
   border-top: 1px solid var(--color-border);
 }
 
-.side h2 {
+.row h2 {
   font-size: var(--text-2xl);
-}
-
-.sticker {
-  display: none;
 }
 
 .list {
@@ -101,20 +97,9 @@
   padding: var(--space-1) var(--space-4);
 }
 
-.photos {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-8) var(--space-5);
-  margin-top: var(--space-10);
-}
-
 @media (min-width: 640px) {
   .skillsGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .photos {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   /* keeps the date on the title's line when the title wraps */
@@ -131,13 +116,5 @@
   .row {
     grid-template-columns: 220px minmax(0, 1fr);
     column-gap: var(--space-16);
-  }
-
-  .sticker {
-    display: block;
-    width: 72px;
-    margin-top: var(--space-6);
-    margin-left: var(--space-2);
-    transform: rotate(-8deg);
   }
 }
