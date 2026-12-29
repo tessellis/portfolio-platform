@@ -63,3 +63,12 @@
   border-radius: var(--radius-md);
   margin: var(--space-6) 0;
 }
+
+/* Code colors: rehype-pretty-code sets both themes as variables on each token */
+.prose code[data-theme] span {
+  color: var(--shiki-light);
+}
+
+[data-theme='dark'] .prose code[data-theme] span {
+  color: var(--shiki-dark);
+}

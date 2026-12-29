@@ -3,6 +3,7 @@
 import { useLayoutEffect, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import styles from './Hero.module.css';
+import { markIntroPlayed, shouldSkipIntro } from '@/lib/intro';
 
 const name = 'TESS ELLIS';
 const eyebrowText = 'Full-stack & UX engineer';
@@ -18,16 +19,20 @@ export function HeroRevealContent() {
   const [morphStyle, setMorphStyle] = useState<React.CSSProperties>({ opacity: 0 });
 
   useLayoutEffect(() => {
-    if (typeof window === 'undefined') return;
-    if ('scrollRestoration' in window.history) {
-      window.history.scrollRestoration = 'manual';
-    }
+    if (shouldSkipIntro()) return;
+    window.history.scrollRestoration = 'manual';
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    const timer = setTimeout(markIntroPlayed, 500);
+
+    return () => {
+      clearTimeout(timer);
+      window.history.scrollRestoration = 'auto';
+    };
   }, []);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
+    if (prefersReduced || shouldSkipIntro()) return;
 
     document.documentElement.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
@@ -46,7 +51,7 @@ export function HeroRevealContent() {
 
   useLayoutEffect(() => {
     const titleEl = titleRef.current;
-    if (!titleEl) return;
+    if (!titleEl || shouldSkipIntro()) return;
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) {

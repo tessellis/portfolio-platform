@@ -1,38 +1,65 @@
 'use client';
 
-import { useEffect, useRef, useMemo, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import styles from './SparkleField.module.css';
-import { generateSparkles } from '@/lib/generateSparkles';
+import { generateSparkles, type SparkleConfig } from '@/lib/generateSparkles';
+import { shouldSkipIntro } from '@/lib/intro';
 
-const SPARKLE_COUNT = 70;
+const INTRO_DELAY = 3; // seconds: on the homepage, wait for the intro to finish
+
+// px² of page per sparkle. Bigger number = fewer sparkles.
+const HOME_AREA = 90_000;
+const READING_AREA = 180_000; // calmer on pages people read
+
+interface Field {
+  height: number;
+  introDelay: number;
+  sparkles: SparkleConfig[];
+}
 
 export function SparkleField() {
+  const pathname = usePathname();
   const refs = useRef<(HTMLSpanElement | null)[]>([]);
-  const sparkles = useMemo(() => generateSparkles(SPARKLE_COUNT), []);
-  const [fieldHeight, setFieldHeight] = useState<number | null>(null);
+  const [field, setField] = useState<Field | null>(null);
+  const sparkles = field?.sparkles;
 
-  // Measure the real page height so sparkle top% values resolve against
-  // actual content — avoids the inset:0-on-auto-height circular reference
+  // Place sparkles to fit each page. Small height changes (like opening a job on
+  // About) only resize the field, so the sparkles don't jump around.
   useEffect(() => {
+    const area = pathname === '/' ? HOME_AREA : READING_AREA;
+    const introDelay = pathname === '/' && !shouldSkipIntro() ? INTRO_DELAY : 0;
+    let placed: { width: number; height: number } | null = null;
+
     function measure() {
-      setFieldHeight(document.querySelector<HTMLElement>('.site-wrapper')?.offsetHeight ?? 0);
+      const wrapper = document.querySelector<HTMLElement>('.site-wrapper');
+      if (!wrapper) return;
+      const { offsetWidth: width, offsetHeight: height } = wrapper;
+
+      const keepSparkles =
+        placed !== null &&
+        placed.width === width &&
+        Math.abs(placed.height - height) < placed.height * 0.25;
+
+      if (keepSparkles) {
+        setField((current) => current && { ...current, height });
+      } else {
+        placed = { width, height };
+        setField({ height, introDelay, sparkles: generateSparkles(width, height, area) });
+      }
     }
 
     measure();
 
     const resizeObserver = new ResizeObserver(() => measure());
     resizeObserver.observe(document.body);
-    window.addEventListener('resize', measure);
 
-    return () => {
-      resizeObserver.disconnect();
-      window.removeEventListener('resize', measure);
-    };
-  }, []);
+    return () => resizeObserver.disconnect();
+  }, [pathname]);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
+    if (prefersReduced || !sparkles) return;
 
     let ticking = false;
 
@@ -40,7 +67,8 @@ export function SparkleField() {
       const y = window.scrollY;
       refs.current.forEach((el, i) => {
         if (!el) return;
-        el.style.transform = `translateY(${y * sparkles[i].speed}px)`;
+        const sparkle = sparkles?.[i];
+        if (sparkle) el.style.transform = `translateY(${y * sparkle.speed}px)`;
       });
       ticking = false;
     }
@@ -57,17 +85,17 @@ export function SparkleField() {
     return () => window.removeEventListener('scroll', onScroll);
   }, [sparkles]);
 
-  if (fieldHeight === null) return null;
+  if (!field) return null;
 
   return (
     <div
       className={styles.field}
-      style={{ height: fieldHeight }}
+      style={{ height: field.height }}
       aria-hidden="true"
     >
-      {sparkles.map((s, i) => (
+      {field.sparkles.map((s, i) => (
         <span
-          key={i}
+          key={`${pathname}-${i}`}
           ref={(el) => {
             refs.current[i] = el;
           }}
@@ -78,7 +106,7 @@ export function SparkleField() {
             className={styles.sparkle}
             style={
               {
-                animationDelay: `${s.delay}s`,
+                animationDelay: `${field.introDelay + s.delay}s`,
                 '--flash-color': `var(--flash-${s.color})`,
               } as React.CSSProperties
             }

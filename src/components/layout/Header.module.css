@@ -2,7 +2,23 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background: none;
+}
+
+/* Frosted strip behind the nav. It's a pseudo-element because backdrop-filter on
+   the header itself would break the full-screen mobile menu inside it. */
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: color-mix(in srgb, var(--color-bg-primary) 80%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+}
+
+[data-intro='done'] .delayedReveal {
+  animation: none;
+  opacity: 1;
 }
 
 .delayedReveal {

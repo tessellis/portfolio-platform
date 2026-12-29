@@ -7,6 +7,7 @@ import { SparkleField } from '@/components/layout/SparkleField';
 import { GlassFilters } from '@/components/layout/GlassFilters';
 import { Analytics } from '@vercel/analytics/next';
 import { siteName, siteUrl } from '@/lib/seo';
+import { introScript } from '@/lib/intro';
 import '@/styles/global.css';
 import '@/styles/typography.css';
 
@@ -37,6 +38,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${inter.variable} ${bungee.variable}`}>
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
         <GlassFilters />
         <ThemeProvider>
           <div className="site-wrapper">

@@ -8,6 +8,7 @@
 
 html {
   font-size: 16px;
+  scroll-padding-top: var(--header-height);
   overscroll-behavior-y: none;
   -webkit-font-smoothing: antialiased;
 }
@@ -69,6 +70,7 @@ img {
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
+  overflow-x: clip; /* stickers can hang off the edge without a sideways scrollbar */
 }
 
 .glass-panel {

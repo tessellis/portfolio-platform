@@ -61,8 +61,8 @@ export const education: EducationEntry[] = [
 ];
 
 export const skillGroups: SkillGroup[] = [
-  { category: 'Languages', items: ['TypeScript', 'JavaScript', 'Python', 'SQL'] },
-  { category: 'Frontend', items: ['React', 'Next.js', 'CSS', 'Framer Motion'] },
-  { category: 'Backend', items: ['Node.js', 'PostgreSQL', 'Prisma', 'REST APIs'] },
-  { category: 'Tools & Other', items: ['Git', 'Figma', 'Docker', 'Vercel'] },
+  { category: 'Languages', items: ['TypeScript', 'JavaScript', 'Python', 'Kotlin', 'C', 'SQL'] },
+  { category: 'Frontend & Mobile', items: ['React', 'Next.js', 'CSS', 'Plotly.js', 'Tone.js', 'Jetpack Compose'] },
+  { category: 'Backend & Data', items: ['Node.js', 'Express', 'Flask', 'MongoDB', 'MySQL', 'Google Cloud', 'TensorFlow'] },
+  { category: 'Tools', items: ['Git', 'GitHub Actions', 'Figma', 'Postman', 'Vercel'] },
 ];

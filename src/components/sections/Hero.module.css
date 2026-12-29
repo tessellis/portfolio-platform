@@ -202,3 +202,21 @@
   animation: none !important;
 }
 }
+
+/* The intro plays once per visit. After that, show its finished state right away. */
+[data-intro='done'] .eyebrowWord,
+[data-intro='done'] .letter,
+[data-intro='done'] .subhead,
+[data-intro='done'] .actions {
+  animation: none;
+  opacity: 1;
+}
+
+[data-intro='done'] .eyebrowWord {
+  color: var(--color-text-muted);
+}
+
+[data-intro='done'] .titleBlock {
+  opacity: 1 !important;
+  transform: none !important;
+}
