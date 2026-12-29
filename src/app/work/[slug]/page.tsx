@@ -94,6 +94,7 @@ export default async function CaseStudy({
               src={project.frontmatter.heroImage}
               alt={project.frontmatter.title}
               fill
+              sizes="(min-width: 1200px) 1150px, 100vw"
               className={styles.heroImage}
               priority
             />

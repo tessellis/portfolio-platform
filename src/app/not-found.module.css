@@ -1,0 +1,21 @@
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.links {
+  display: flex;
+  gap: var(--space-6);
+}
+
+.links a {
+  color: var(--color-text-primary);
+  font-weight: var(--font-medium);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.links a:hover {
+  color: var(--color-accent);
+}

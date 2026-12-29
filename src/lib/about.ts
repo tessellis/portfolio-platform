@@ -22,7 +22,7 @@ export const experience: ExperienceEntry[] = [
   {
     role: 'Lead Software Engineer',
     org: 'OPEnS Lab, Oregon State University',
-    dates: '2025 — 2026',
+    dates: '2025–2026',
     summary: 'Led development of Ear2Earth, a web app that turns environmental sensor data into sound, and co-led Loom, an open-source IoT framework for environmental sensors.',
     bullets: [
       'Led a 4-person team that took Ear2Earth from an early prototype to a fully working web app',
@@ -35,7 +35,7 @@ export const experience: ExperienceEntry[] = [
   {
     role: 'Independent Spanish Tutor',
     org: 'Preply',
-    dates: '2020 — 2026',
+    dates: '2020–2026',
     summary: 'Taught Spanish online for almost six years, mostly one-on-one conversation lessons.',
     bullets: [
       'Earned Preply\'s Super Tutor badge three years in a row',
@@ -49,14 +49,14 @@ export const education: EducationEntry[] = [
   {
     degree: 'Honors B.S., Computer Science',
     school: 'Oregon State University',
-    dates: '2022 — 2026',
+    dates: '2022–2026',
     details: 'Magna cum laude. Honors thesis and coursework in HCI, deep learning, and database systems.',
   },
   {
     degree: 'Drucilla Shepard Smith Scholastic Award',
     school: 'Oregon State University',
-    dates: '2022 — 2023',
-    details: 'Awarded for maintaining a 4.0 GPA throughout an academic year — one of the most prestigious academic honors given university-wide at OSU.',
+    dates: '2022–2023',
+    details: 'A university-wide award for keeping a 4.0 GPA through a full academic year.',
   },
 ];
 

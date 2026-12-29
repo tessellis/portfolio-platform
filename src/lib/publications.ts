@@ -12,13 +12,13 @@ export const publications: Publication[] = [
     venue: 'Undergraduate Honors Thesis, Oregon State University',
     date: '2026',
     url: 'https://ir.library.oregonstate.edu/concern/honors_college_theses/bz60d601g',
-    abstract: 'A web-based platform that sonifies environmental sensor data using a Digital Audio Workstation interface, built for non-technical audiences.',
+    abstract: 'My honors thesis on designing Ear2Earth, a web app that lets people without a technical background hear environmental data.',
   },
   {
     title: 'Celebrating Identity Series',
-    venue: 'PRISM — OSU Art & Literary Journal',
+    venue: 'PRISM, OSU Art & Literary Journal',
     date: '2024',
     url: 'https://prism.orangemedianetwork.com/?s=tess+ellis',
-    abstract: 'Two personal essays — on the Maya cenotes and on Día de Muertos — selected for PRISM\'s Celebrating Identity Series, paired with an artist interview.',
+    abstract: 'Two personal essays, one about the Maya cenotes and one about Día de Muertos, published with an artist interview.',
   },
 ];

@@ -81,7 +81,7 @@ export const aboutPanels: AboutPanelData[] = [
   {
     heading: 'Roots',
     paragraph:
-      "Born in New Mexico, raised in Alamos, a tiny pueblo on the skirts of the Madre Occidental mountain range in Sonora. I've spent my life traveling, and that cross-cultural upbringing shapes how I approach the world and my work.",
+      "I was born in New Mexico and raised in Alamos, a tiny pueblo in Sonora on the skirts of the Sierra Madre Occidental. I grew up in two languages, and I've been traveling ever since.",
     photoLeft: {
       src: '/images/about/papel-picado.jpg',
       alt: 'Colorful papel picado banners at a market',
@@ -121,7 +121,7 @@ export const aboutPanels: AboutPanelData[] = [
   {
     heading: 'Beyond the Screen',
     paragraph:
-      'Outside of the office, I enjoy spending my time outdoors, playing guitar, and exploring new cultures through travel. These experiences inspire my work and fuel my creativity.',
+      "When I'm not at a computer, I'm usually outside, playing guitar, or exploring somewhere new.",
     photoStrip: [
       { src: '/images/about/beyond-kimono.jpg', alt: 'Tess and a friend walking a street in Japan wearing kimonos' },
       { src: '/images/about/beyond-hiking.jpg', alt: 'Tess overlooking mountains from a lookout platform' },

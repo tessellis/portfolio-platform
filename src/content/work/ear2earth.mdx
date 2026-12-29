@@ -13,40 +13,46 @@ featured: true
 
 ## The problem
 
-Environmental sensor networks produce constant streams of raw data: temperature, humidity, water levels. Almost every tool built to explore that data assumes the viewer already thinks like a data scientist. Dashboards and line charts work fine for people trained to read them. They don't work as well for the community members, students, and general public who actually show up at an outreach event, a youth workshop, or a public science fair. Those are often the same people most affected by what the sensor data is measuring in the first place.
+Environmental sensors collect a constant stream of numbers: temperature, humidity, water levels. Most tools for exploring that data are made for people who already read charts for a living. That leaves out a lot of the people who might care about it most, like students, visitors at a science fair, or the community living where the sensors are.
 
-## My approach
+## The idea
 
-Rather than build another dashboard, Ear2Earth borrows an interface a lot of non-technical people already know how to use: the Digital Audio Workstation. Anyone who has opened Audacity or GarageBand already understands most of it. Data becomes a track. Time still runs left to right. Exploring a dataset means playing, scrubbing, and listening, the same way you'd edit a song.
+Ear2Earth works like music software. If you've ever opened GarageBand or Audacity, it should look familiar: your data shows up as tracks, time runs left to right, and you press play to hear it.
 
-That bet came from a set of values I treated as real constraints, not just good intentions: accessibility to non-technical audiences first, familiarity over novelty in every interface decision, and, architecturally, coordinated rather than parallel sonification and visualization. Sound and visuals stay locked to the same timeline instead of living as two separate features that happen to sync up.
+I went with that over another dashboard because of who it's for. The tradeoff is that it looks less like a scientific tool, and someone who works with data every day might expect something more traditional. But at a youth workshop or an open house, I wanted people to be able to walk up and get it.
+
+## Keeping sound and charts together
+
+The sound and the charts run on one clock. Each tick plays the next note and moves the playback bar to the same reading, so what you hear always matches what you see.
 
 ```js
-// Simplified version of the playback sync pattern.
-// Sonification and visualization both derive from one shared clock.
-audioEngine.on('timeupdate', (currentTime) => {
-  const dataPoint = dataset.sampleAt(currentTime);
-  waveformView.highlight(currentTime);
-  chartView.setCursor(dataPoint);
-});
+// Simplified from the playback loop
+Tone.Transport.scheduleRepeat((time) => {
+  tracks.forEach((track, id) => {
+    const step = i % track.notes.length;
+    track.synth.triggerAttackRelease(midiToFreq(track.notes[step]), noteLength, time);
+    updatePlaybackBar(id, step);
+  });
+  i++;
+}, secondsBetweenNotes);
 ```
 
-## Key decisions
+Zooming works the same way. Zoom in on one chart and the others follow, so you're always comparing the same stretch of time.
 
-The DAW-over-dashboard framing was the biggest architectural commitment, and it wasn't free. A waveform-and-track metaphor reads as less immediately scientific than a chart, at least to someone already fluent in data tools. I judged that tradeoff worth making because of who the tool was actually built for. At a youth environmental workshop or a marine science open house, a five-second learning curve matters more than looking like conventional scientific software.
+This took more planning than building the sound and the charts as separate features, since every change has to make sense to both your eyes and your ears.
 
-The other constraint I held firm on was coordinating sonification and visualization instead of letting them drift into two independently toggleable features. That meant more upfront architecture work, since every playback state has to stay valid for both the ear and the eye at once. But it kept the tool from splitting into an audio version and a chart version that just happened to share a codebase.
+## Where it went
 
-## Outcome
-
-The thesis was accepted at defense with no revisions required. More importantly, Ear2Earth made it out of the lab. I presented it with my team at the 2026 OSU Engineering Expo. Our project partner, Dr. Chet Udell, took it to the AGU 2025 Sensors Workshop, Hatfield Marine Science Day, and a youth sensors workshop in Hoonah, Alaska. He gathered feedback at each one, and I used it to guide the design.
+I presented Ear2Earth with my team at the 2026 OSU Engineering Expo. Our project partner, Dr. Chet Udell, took it to the AGU 2025 Sensors Workshop, Hatfield Marine Science Day, and a youth sensors workshop in Hoonah, Alaska. He gathered feedback at each one, and I used it to guide the design. I also wrote my honors thesis about it.
 
 <Stats>
+<Stat value="4" label="Events and workshops" />
 <Stat value="2,000+" label="Visitors at Hatfield Marine Science Day" />
-<Stat value="1,200+" label="Presenters at OSU's Engineering Expo" />
 <Stat value="0" label="Revisions required at thesis defense" />
 </Stats>
 
-At the Expo, I got to watch people with no technical background pick it up and understand what they were hearing. That was the clearest sign that the accessibility bet had paid off.
+My favorite part was the Expo, where I got to watch people with no technical background pick it up and understand what they were hearing.
 
-What's next: visual affordances and iconography that make the interface more legible at a glance, richer visual feedback during playback, adaptive sonification that responds to the shape of the dataset instead of a fixed mapping, and a mobile-friendly redesign so the tool isn't tied to a desk.
+## What I'd do next
+
+I'd start with clearer icons and more visual feedback while it plays. After that, I'd like the sound to adapt to the shape of the data, and I'd redesign it to work well on a phone.

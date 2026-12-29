@@ -109,7 +109,10 @@ export function FullTimeline() {
           Ireland. I went to school in both Spanish and English, and I speak
           casual Japanese. I&apos;ve been working since I was 15: waitress,
           content writer, social media manager, Spanish tutor, and most
-          recently lead engineer at OPEnS Lab.
+          recently lead engineer at OPEnS Lab. My range of work experience 
+          has given me a unique perspective on the world and how to work with 
+          people from different backgrounds. I&apos;m also a lifelong learner 
+          and enjoy exploring new technologies and ideas.
         </p>
       </Row>
     </div>

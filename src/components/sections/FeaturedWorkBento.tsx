@@ -27,6 +27,7 @@ export function FeaturedWorkBento({ primary, secondary }: FeaturedWorkBentoProps
                 src={primary.frontmatter.heroImage}
                 alt={primary.frontmatter.title}
                 fill
+                sizes="(min-width: 1024px) 800px, 100vw"
                 draggable={false}
                 className={styles.thumbnail}
               />
@@ -59,6 +60,7 @@ export function FeaturedWorkBento({ primary, secondary }: FeaturedWorkBentoProps
                 src={secondary.frontmatter.heroImage}
                 alt={secondary.frontmatter.title}
                 fill
+                sizes="(min-width: 1024px) 400px, 100vw"
                 draggable={false}
                 className={styles.thumbnail}
               />

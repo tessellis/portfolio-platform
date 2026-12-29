@@ -11,15 +11,15 @@ import styles from './ExperienceSkillsPanel.module.css';
 const experience = [
   {
     role: 'Lead Software Engineer',
-    org: 'OPEnS Lab',
-    dates: '2025 — 2026',
-    summary: 'Led software engineering and technical operations for OPEnS Lab (Openly Published Environmental Sensing Lab) at Oregon State University.',
+    org: 'OPEnS Lab, Oregon State University',
+    dates: '2025–2026',
+    summary: 'Led development of Ear2Earth, a web app that turns environmental sensor data into sound, and co-led Loom, an open-source library for building sensors.',
   },
   {
     role: 'Independent Spanish Tutor',
     org: 'Preply',
-    dates: '2020 — 2026',
-    summary: 'Awarded Preply\'s Super Tutor Badge for three consecutive years, an award given to Preply\'s top tutors',
+    dates: '2020–2026',
+    summary: 'Taught Spanish online for almost six years and earned Preply\'s Super Tutor badge three years in a row.',
   },
 ];
 
@@ -36,7 +36,7 @@ export function ExperienceSkillsPanel() {
               Experience
             </h2>
             <Link href="/about" className={styles.viewAll}>
-              Full resume →
+              See all →
             </Link>
           </div>
 

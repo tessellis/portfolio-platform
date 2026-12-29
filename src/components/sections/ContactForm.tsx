@@ -29,7 +29,7 @@ export function ContactForm() {
   if (status === 'sent') {
     return (
       <div className={styles.success}>
-        <p>Thanks for reaching out — I&apos;ll get back to you soon.</p>
+        <p>Thanks for reaching out! If you left your email, I&apos;ll write back soon.</p>
       </div>
     );
   }

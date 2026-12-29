@@ -52,6 +52,7 @@ export function WorkGrid({ projects }: WorkGridProps) {
                   src={project.frontmatter.heroImage}
                   alt={project.frontmatter.title}
                   fill
+                  sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
                   className={styles.thumbnail}
                 />
               </div>
