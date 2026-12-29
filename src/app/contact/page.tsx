@@ -1,5 +1,13 @@
 import { ContactForm } from '@/components/sections/ContactForm';
 import styles from './page.module.css';
+import { pageMetadata } from '@/lib/seo';
+
+export const metadata = pageMetadata({
+  title: 'Contact',
+  description:
+    'Get in touch with Tess Ellis about full-time software engineering roles or collaborations.',
+  path: '/contact',
+});
 
  const links = [
   { label: 'Email', value: 'tessellistess@gmail.com', href: 'mailto:tessellistess@gmail.com' },

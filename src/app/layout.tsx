@@ -6,6 +6,7 @@ import { Footer } from '@/components/layout/Footer';
 import { SparkleField } from '@/components/layout/SparkleField';
 import { GlassFilters } from '@/components/layout/GlassFilters';
 import { Analytics } from '@vercel/analytics/next';
+import { siteName, siteUrl } from '@/lib/seo';
 import '@/styles/global.css';
 import '@/styles/typography.css';
 
@@ -21,11 +22,11 @@ const bungee = Bungee({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
-    default: 'Tess Ellis — Full Stack Developer',
-    template: '%s | Tess Ellis',
+    default: `${siteName} | Full-Stack & UX Engineer`,
+    template: `%s | ${siteName}`,
   },
-  description: 'Full stack developer and UX engineer.',
 };
 
 export default function RootLayout({

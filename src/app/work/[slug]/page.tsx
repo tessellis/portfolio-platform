@@ -1,12 +1,26 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getAllWorkSlugs, getWorkBySlug, getAllWork } from '@/lib/mdx';
 import { MDXContent } from '@/components/mdx/MDXContent';
 import styles from './page.module.css';
 import Image from 'next/image';
+import { pageMetadata } from '@/lib/seo';
 
 export function generateStaticParams() {
   return getAllWorkSlugs().map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  if (!getAllWorkSlugs().includes(slug)) return {};
+
+  const { title, description, heroImage } = getWorkBySlug(slug).frontmatter;
+  return pageMetadata({ title, description, path: `/work/${slug}`, image: heroImage });
 }
 
 export default async function CaseStudy({

@@ -115,10 +115,10 @@ export function HeroRevealContent() {
               </span>
             ))}
           </p>
-          <h1 className={styles.headline}>
+          <h1 className={styles.headline} aria-label="Tess Ellis">
             {Array.from(name).map((char, i) =>
               char === ' ' ? (
-                <span key={i} className={styles.space} />
+                <span key={i} className={styles.space}> </span>
               ) : (
                 <span
                   key={i}
