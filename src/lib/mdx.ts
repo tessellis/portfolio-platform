@@ -8,6 +8,8 @@ export interface WorkFrontmatter {
   title: string;
   description: string;
   heroImage?: string;
+  /** Used on the homepage card instead of heroImage, if set. */
+  cardImage?: string;
   tags: string[];
   categories: string[];
   role: string;

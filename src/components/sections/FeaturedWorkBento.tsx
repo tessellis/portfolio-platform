@@ -13,6 +13,8 @@ interface FeaturedWorkBentoProps {
 
 export function FeaturedWorkBento({ primary, secondary }: FeaturedWorkBentoProps) {
   const { ref, inView } = useInViewOnce<HTMLDivElement>(0.15);
+  const primaryImage = primary?.frontmatter.cardImage ?? primary?.frontmatter.heroImage;
+  const secondaryImage = secondary?.frontmatter.cardImage ?? secondary?.frontmatter.heroImage;
 
   return (
     <div ref={ref} className={`${styles.bento} ${inView ? styles.inView : ''}`}>
@@ -21,10 +23,10 @@ export function FeaturedWorkBento({ primary, secondary }: FeaturedWorkBentoProps
           href={`/work/${primary.slug}`}
           className={`${styles.card} ${styles.primaryCard} glass-panel`}
         >
-          {primary.frontmatter.heroImage ? (
+          {primaryImage ? (
             <div className={styles.thumbnailWrap}>
               <Image
-                src={primary.frontmatter.heroImage}
+                src={primaryImage}
                 alt={primary.frontmatter.title}
                 fill
                 sizes="(min-width: 1024px) 800px, 100vw"
@@ -54,10 +56,10 @@ export function FeaturedWorkBento({ primary, secondary }: FeaturedWorkBentoProps
           href={`/work/${secondary.slug}`}
           className={`${styles.card} ${styles.secondaryCard} glass-panel`}
         >
-          {secondary.frontmatter.heroImage ? (
+          {secondaryImage ? (
             <div className={styles.thumbnailWrap}>
               <Image
-                src={secondary.frontmatter.heroImage}
+                src={secondaryImage}
                 alt={secondary.frontmatter.title}
                 fill
                 sizes="(min-width: 1024px) 400px, 100vw"
