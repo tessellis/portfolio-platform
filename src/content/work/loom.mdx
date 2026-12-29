@@ -1,0 +1,37 @@
+---
+title: "Loom"
+heroImage: "/images/work/loom/weatherchimes-stream.jpg"
+description: "An open-source library for building environmental sensors. I co-led the team and connected its work with Ear2Earth, which depends on the data."
+tags: ["IoT", "Arduino", "C++", "MongoDB", "Team Leadership"]
+categories: ["IoT", "Data"]
+role: "Co-lead"
+year: "2026"
+githubUrl: "https://github.com/OPEnSLab-OSU/Loom-V4"
+featured: false
+---
+
+## What Loom is
+
+Loom is an open-source Arduino library from OPEnS Lab at Oregon State. It helps people build their own environmental sensors out of affordable, off-the-shelf parts, without starting from zero each time. It handles the things most field sensors need: reading the hardware, saving to an SD card, sleeping to save battery, and sending data back over Wi-Fi or a cell connection.
+
+Several lab projects run on it. WeatherChimes, the one in the photo above, records weather and water conditions. The Dendrometer measures tiny changes in the width of a plant's stem.
+
+It's also where Ear2Earth gets its data. A sensor out in the field sends its readings to a MongoDB database, and Ear2Earth turns them into charts and sound.
+
+## My role
+
+I co-led the 8-person Loom team while also leading Ear2Earth. My part was mostly coordination, not firmware, and a lot of it was making sure the two teams talked to each other.
+
+**Catching problems from the data side.** Ear2Earth was often the first place a sensor problem showed up. I'd notice that a sensor had gone quiet, or that readings were landing in the database in the wrong structure, and bring it to the Loom team. When two projects share a database, a small change on one side can quietly break the other, so that back and forth really mattered.
+
+**Bringing the teams onto a similar workflow.** I had already set up an issue-based process for Ear2Earth, with clear branches, pull requests, and reviews. I helped restructure Loom's work along the same lines, and the contributing guide I wrote for Ear2Earth became the starting point for Loom's.
+
+## Learning the hardware side
+
+I came to Loom with no electrical engineering background. At first I wasn't even sure what some of the sensors measured, let alone how they worked, and that was intimidating.
+
+It got clearer with time, by going to meetings, asking questions, and tracing problems from the database back to the device. Seeing the sensors out in the world helped too, including some right on campus in Corvallis. I'm still a software person, but I'm a lot more comfortable now working where software, electronics, and hardware meet.
+
+---
+
+Photo: a WeatherChimes sensor in the field, cropped from [Richards, Selker, and Udell (2024)](https://doi.org/10.3390/s24113466), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

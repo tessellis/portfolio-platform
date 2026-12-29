@@ -3,6 +3,10 @@
   display: flow-root;
 }
 
+.prose > :first-child {
+  margin-top: 0;
+}
+
 .prose h2 {
   font-size: var(--text-2xl);
   margin-top: var(--space-12);
