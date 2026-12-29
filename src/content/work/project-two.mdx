@@ -1,22 +1,26 @@
 ---
-title: "Course management REST API"
-heroImage: "/images/work/project-two/sd.jpg"
-description: "A complete RESTful API built and deployed on Google Cloud Platform, powering a lightweight Canvas alternative for course management."
-tags: ["Python", "REST API", "Google Cloud Platform", "Flask"]
-categories: ["Full Stack"]
-role: "Developer"
+title: "Tarpaulin Course Management API"
+heroImage: "/images/work/project-two/tarpaulin-diagram.jpg"
+description: "The backend for a small Canvas-style course tool: 13 REST endpoints with logins, user roles, and file uploads, built in Python for Google Cloud."
+tags: ["Python", "Flask", "REST API", "Google Cloud", "Auth0"]
+categories: ["Backend"]
+role: "Solo developer"
 year: "2025"
 featured: false
 ---
 
-## The problem
+## What it is
 
-Placeholder paragraph describing the problem.
+Tarpaulin is the backend for a course management tool, like a much smaller Canvas. I built it for my Cloud Application Development class at Oregon State. It has 13 endpoints that handle logins, users, profile pictures, courses, and enrollment.
 
-## My approach
+It's written in Python with Flask and built to run on Google App Engine. User and course data is stored in Datastore, and profile pictures are stored in Cloud Storage.
 
-Placeholder paragraph on approach.
+## How access works
 
-## Outcome
+Everyone is an admin, an instructor, or a student. When someone logs in, Auth0 gives them a signed token, and they send it with each protected request. The API verifies the token, looks up who it belongs to, and checks that they're allowed to do what they're asking. Only admins can create or delete a course, for example.
 
-Placeholder paragraph on outcome.
+## Keeping the data clean
+
+- **Enrollment:** if a request tries to add and remove the same student, or includes someone who isn't a student, none of it goes through.
+- **Deleting a course:** its enrollments are deleted with it, so nothing is left pointing to a course that's gone.
+- **Course lists:** results come back a few at a time, with a link to the next page.
