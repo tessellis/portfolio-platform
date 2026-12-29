@@ -1,4 +1,4 @@
-export type ProjectCategory = 'Full Stack' | 'UX' | 'AI' | 'IoT' | 'Data';
+export type ProjectCategory = 'Full Stack' | 'Mobile' | 'Backend' | 'UX' | 'AI' | 'IoT' | 'Data';
 
 export interface Project {
   slug: string;

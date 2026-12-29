@@ -1,28 +1,48 @@
-The visual system for this project is hand-built. I decided to work with a token-based design system in plain CSS Modules to have comeplete control over design. This project is built on Next.js 15 (App Router) and TypeScript, with MDX-powered case studies, and a strong focus on UI/UX design (in progress). Potential AI-powered recruiter chat and semantic project search (stretch goal).
+# ellistess.com
 
-## Live Demo
+My portfolio site: projects, experience, and a few too many sparkles.
 
-[Portfolio Site](https://www.ellistess.com/)
+**Live:** [www.ellistess.com](https://www.ellistess.com/)
 
-Note to prof: In scaffolding phase -- Case studies and project still need to be added
+## Built with
 
-## Dev
+- [Next.js](https://nextjs.org/) (App Router), React, and TypeScript
+- CSS Modules, with a small design system of tokens for color, type, and spacing
+- MDX for the project pages
+- Vercel for hosting and analytics, and Formspree for the contact form
 
-Run the dev server:
+There's no component library and no animation library. The layout, light and dark themes, and animations are all custom CSS and React.
+
+## A few details
+
+- **Sparkles** are placed to fit each page. Bigger pages get more, and no two run into each other as you scroll.
+- **The homepage intro** plays once per visit, and is skipped for anyone who prefers reduced motion.
+- **Demo videos** don't download until you press play.
+- **The contact form** only requires a message. Name and email are optional.
+
+## Run it locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open http://localhost:3000 with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things live
 
-This project uses `next/font`to automatically optimize and load Geist Vercel font.
-more details.
+| Path | What's there |
+| --- | --- |
+| `src/app` | Pages, metadata, and the sitemap |
+| `src/content/work` | One MDX file per project |
+| `src/components` | Layout, page sections, and UI pieces |
+| `src/lib` | Site content (experience, publications) and helpers |
+| `src/styles/tokens.css` | Design tokens for both themes |
+
+### Adding a project
+
+Add an `.mdx` file to `src/content/work`. The file name becomes the URL, and the details at the top of the file fill in the project card, the page header, and the link preview.
+
+## Contact
+
+[tessellistess@gmail.com](mailto:tessellistess@gmail.com) · [LinkedIn](https://www.linkedin.com/in/ellistess/)
