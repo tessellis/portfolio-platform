@@ -17,7 +17,7 @@ export function SparkleField() {
   // actual content — avoids the inset:0-on-auto-height circular reference
   useEffect(() => {
     function measure() {
-      setFieldHeight(document.body.scrollHeight);
+      setFieldHeight(document.querySelector<HTMLElement>('.site-wrapper')?.offsetHeight ?? 0);
     }
 
     measure();
